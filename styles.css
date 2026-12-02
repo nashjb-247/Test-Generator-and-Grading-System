@@ -1,0 +1,1852 @@
+/* =========================================================
+   TEST / EXAM APPLICATION
+   CONSOLIDATED CSS
+========================================================= */
+/* =========================================================
+   1. GLOBAL / PAGE
+========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ededed;
+  color: #222;
+  line-height: 1.5;
+}
+
+.center-heading {
+  text-align: center;
+}
+
+/* =========================================================
+   2. MAIN WRAPPER
+========================================================= */
+.wrapper {
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   3. HEADER
+========================================================= */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 14px;
+}
+
+header ol,
+header ul {
+  display: inline-block;
+  text-align: left;
+}
+
+header ul {
+  list-style-type: disc;
+  margin-top: 10px;
+  padding-left: 30px;
+}
+
+/* =========================================================
+   4. GENERAL CARDS
+========================================================= */
+.card {
+  width: 100%;
+  margin-bottom: 25px;
+  padding: clamp(15px, 3vw, 25px);
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.card p {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.card ul,
+.card ol {
+  margin-top: 10px;
+  margin-bottom: 15px;
+  padding-left: 30px;
+  text-align: left;
+}
+
+/* =========================================================
+   5. INSTRUCTION DROPDOWNS
+========================================================= */
+.instructionHeader,
+.studentHeader,
+.instructorSA_LAHeader,
+.instructorMC_MSHeader {
+  width: 100%;
+  margin-bottom: 20px;
+  background-color: #fdf59a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Summary headers */
+.instructionHeader > summary,
+.studentHeader > summary,
+.instructorSA_LAHeader > summary,
+.instructorMC_MSHeader > summary {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 18px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 18px;
+  list-style: none;
+}
+
+/* Remove browser markers */
+.instructionHeader > summary::-webkit-details-marker,
+.studentHeader > summary::-webkit-details-marker,
+.instructorSA_LAHeader > summary::-webkit-details-marker,
+.instructorMC_MSHeader > summary::-webkit-details-marker {
+  display: none;
+}
+
+.instructionHeader > summary::marker,
+.studentHeader > summary::marker,
+.instructorSA_LAHeader > summary::marker,
+.instructorMC_MSHeader > summary::marker {
+  display: none;
+  content: "";
+}
+
+/* Custom arrow */
+.instructionHeader > summary::before,
+.studentHeader > summary::before,
+.instructorSA_LAHeader > summary::before,
+.instructorMC_MSHeader > summary::before {
+  content: "▶";
+  display: inline-block;
+  width: 22px;
+  margin-right: 8px;
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+/* Open arrow */
+.instructionHeader[open] > summary::before,
+.studentHeader[open] > summary::before,
+.instructorSA_LAHeader[open] > summary::before,
+.instructorMC_MSHeader[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* Dropdown content */
+.instructionHeader > :not(summary),
+.studentHeader > :not(summary),
+.instructorSA_LAHeader > :not(summary),
+.instructorMC_MSHeader > :not(summary) {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.instructionHeader > :last-child,
+.studentHeader > :last-child,
+.instructorSA_LAHeader > :last-child,
+.instructorMC_MSHeader > :last-child {
+  margin-bottom: 20px;
+}
+
+/* Instruction lists */
+.instructionHeader ol,
+.instructionHeader ul,
+.studentHeader ol,
+.studentHeader ul,
+.instructorSA_LAHeader ol,
+.instructorSA_LAHeader ul,
+.instructorMC_MSHeader ol,
+.instructorMC_MSHeader ul {
+  max-width: 100%;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  padding-left: 40px;
+}
+
+.instructionHeader li,
+.studentHeader li,
+.instructorSA_LAHeader li,
+.instructorMC_MSHeader li {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* Instructor instruction content */
+.instructorSA_LAHeader .instructionsContent,
+.instructorMC_MSHeader .instructionsContent {
+  padding: 0 20px 20px;
+}
+
+.instructorSA_LAHeader .instructionsContent p,
+.instructorMC_MSHeader .instructionsContent p {
+  margin: 10px 0;
+}
+
+.instructorSA_LAHeader .instructionsContent ul,
+.instructorMC_MSHeader .instructionsContent ul {
+  margin: 10px 0 15px;
+  padding-left: 40px;
+}
+
+/* =========================================================
+   6. BUTTONS
+========================================================= */
+button {
+  padding: 12px 25px;
+  margin: 5px;
+  border: none;
+  border-radius: 6px;
+  background: #1e88e5;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover:not(:disabled) {
+  background: #1565c0;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Centered button utility */
+.centerButton {
+  display: block;
+  margin: 15px auto 5px;
+}
+
+/* General action buttons */
+.actions {
+  text-align: center;
+}
+
+/* Instructor View button */
+.instructorButtonContainer {
+  width: 100%;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.instructorButtonContainer button {
+  display: inline-block;
+}
+
+/* =========================================================
+   7. INPUTS / FORM ELEMENTS
+========================================================= */
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+input[type="file"] {
+  margin-top: 10px;
+}
+
+/* =========================================================
+   8. STUDENT INFORMATION
+========================================================= */
+.studentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.studentGrid > div {
+  width: 100%;
+}
+
+.studentGrid label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.studentGrid input {
+  width: 100%;
+}
+
+/* Missing student name */
+.missingField {
+  border: 3px solid orange !important;
+  background: #fff6dc !important;
+}
+
+/* =========================================================
+   9. FILE IMPORT
+========================================================= */
+#TestBankContainer {
+  width: 100%;
+  text-align: center;
+}
+
+#TestBankContainer label {
+  display: block;
+  text-align: left;
+}
+
+#TestBankContainer input[type="file"] {
+  width: 100%;
+}
+
+#loadBtn {
+  display: block;
+  margin: 15px auto 5px;
+}
+
+/* =========================================================
+   10. STATUS
+========================================================= */
+#statusMessage {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* =========================================================
+   11. EXAM INFORMATION / TABLES
+========================================================= */
+.summaryTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.summaryTable th,
+.summaryTable td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.summaryTable th {
+  width: 250px;
+  background: #efefef;
+  text-align: left;
+}
+
+/* =========================================================
+   12. EXAM
+========================================================= */
+#examContainer,
+#results,
+#resultsSection {
+  width: 100%;
+}
+
+#examContainer {
+  max-height: 700px;
+  padding-right: 10px;
+  overflow-y: auto;
+}
+
+.question {
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.question h3 {
+  margin-bottom: 15px;
+}
+
+.question label {
+  display: block;
+  margin: 8px 0;
+}
+
+.question.missing {
+  border: 3px solid orange;
+  background: #fff6dc;
+}
+
+.question.locked {
+  opacity: 0.85;
+  background: #f6f6f6;
+}
+
+/* Written response */
+.writtenAnswer {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Radio / checkbox spacing */
+input[type="radio"],
+input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.exam-section-heading {
+  margin-top: 28px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ccc;
+}
+
+.exam-section-heading:first-child {
+  margin-top: 0;
+}
+
+/* =========================================================
+   13. RESULTS
+========================================================= */
+.resultCard {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.resultsSummary {
+  width: 100%;
+  margin-bottom: 25px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.resultsSummary h2 {
+  margin-bottom: 15px;
+}
+
+.resultsSummary p {
+  margin: 6px 0;
+}
+
+
+/* Results scroll area */
+#results.scrollCard {
+  max-height: 800px;
+  padding-right: 10px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+
+/* Results legend */
+.resultsLegend {
+  margin-bottom: 25px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.resultsLegend h2 {
+  margin-top: 0;
+}
+
+.result-section-heading {
+  margin-top: 30px;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-bottom: 2px solid #888;
+  background: #f2f2f2;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* =========================================================
+   14. STATUS ICONS / LEGEND
+========================================================= */
+.statusIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 10px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.legendIcon {
+  display: inline-block;
+  width: 22px;
+  font-size: 1.2em;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Status colors */
+.correct,
+.correctIcon,
+.statusIcon.correct,
+.legendIcon.correct {
+  color: green;
+  font-weight: bold;
+}
+
+.incorrect,
+.incorrectIcon,
+.statusIcon.incorrect,
+.legendIcon.incorrect {
+  color: red;
+  font-weight: bold;
+}
+
+.partial,
+.partialIcon,
+.statusIcon.partial,
+.legendIcon.partial {
+  color: goldenrod;
+  font-weight: bold;
+}
+
+.review,
+.reviewIcon,
+.statusIcon.review,
+.legendIcon.review {
+  color: blue;
+  font-weight: bold;
+}
+
+/* =========================================================
+   15. REPORT QUESTIONS
+========================================================= */
+.reportQuestion {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.reportQuestion:last-child {
+  margin-bottom: 0;
+}
+
+.reportQuestion h3 {
+  margin-bottom: 10px;
+}
+
+.reportQuestion p {
+  margin: 5px 0;
+}
+
+.reportAnswer {
+  margin-top: 10px;
+}
+
+/* =========================================================
+   16. INSTRUCTOR DASHBOARD
+========================================================= */
+.dashboardCard {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.dashboardTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dashboardTable td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.dashboardTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   17. INSTRUCTOR SUMMARY
+========================================================= */
+#instructorSummary {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.instructorSectionTitle {
+  margin-top: 25px;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ccc;
+}
+
+.instructorSubsection {
+  margin-top: 30px;
+}
+
+/* =========================================================
+   18. GRADING PROGRESS
+========================================================= */
+.gradingProgress {
+  margin: 10px 0 15px;
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f7f7f7;
+  font-weight: bold;
+}
+
+.gradingProgress.complete {
+  border-color: #81c784;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.gradingProgress.pending {
+  border-color: #ffcc80;
+  background: #fff8e1;
+  color: #8a5a00;
+}
+
+.gradingProgressCard {
+  width: 100%;
+}
+
+/* =========================================================
+   19. INSTRUCTOR GRADING CARDS
+========================================================= */
+.gradeCard {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.gradeCard:last-child {
+  margin-bottom: 0;
+}
+
+.gradeCard h3 {
+  margin-bottom: 12px;
+}
+
+.gradeCard label {
+  display: block;
+  margin-top: 12px;
+}
+
+.gradeCard input[type="number"] {
+  width: 100px;
+  margin: 0 5px;
+}
+
+.gradeCard button {
+  margin-top: 8px;
+}
+
+/* Grade status */
+.gradeStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  font-weight: bold;
+}
+
+.gradeStatus.correct {
+  color: green;
+}
+
+.gradeStatus.partial {
+  color: goldenrod;
+}
+
+.gradeStatus.incorrect {
+  color: red;
+}
+
+.gradeStatus.review {
+  color: #007bff;
+}
+
+/* =========================================================
+   20. INSTRUCTOR COMMENTS
+========================================================= */
+.instructorCommentLabel {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.instructorCommentLabel textarea,
+.instructorComment {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* =========================================================
+   21. STUDENT ANSWERS
+========================================================= */
+.studentAnswer {
+  margin: 6px 0 16px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f8f8f8;
+  white-space: pre-wrap;
+}
+
+/* =========================================================
+   22. SCROLLABLE CARDS
+========================================================= */
+.scrollCard,
+.regradeScrollCard {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f8f8f8;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.08);
+  scroll-behavior: smooth;
+}
+
+.scrollCard {
+  background: #fff;
+}
+
+.scrollCard.small {
+  max-height: 400px;
+}
+
+.scrollCard.medium {
+  max-height: 550px;
+}
+
+.scrollCard.large {
+  max-height: 700px;
+}
+
+.regradeScrollCard {
+  max-height: 600px;
+}
+
+.regradeScrollCard .gradeCard {
+  width: 100%;
+}
+
+.regradeScrollCard .gradeCard:last-child {
+  margin-bottom: 0;
+}
+
+/* Scrollbar */
+.scrollCard::-webkit-scrollbar,
+.regradeScrollCard::-webkit-scrollbar,
+.gradebookScroll::-webkit-scrollbar {
+  width: 12px;
+}
+
+.scrollCard::-webkit-scrollbar-track,
+.regradeScrollCard::-webkit-scrollbar-track,
+.gradebookScroll::-webkit-scrollbar-track {
+  background: #e5e5e5;
+  border-radius: 8px;
+}
+
+.scrollCard::-webkit-scrollbar-thumb,
+.regradeScrollCard::-webkit-scrollbar-thumb,
+.gradebookScroll::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 8px;
+}
+
+.scrollCard::-webkit-scrollbar-thumb:hover,
+.regradeScrollCard::-webkit-scrollbar-thumb:hover,
+.gradebookScroll::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* =========================================================
+   23. GRADEBOOK
+========================================================= */
+/*IMPORTANT: The current HTML places #gradebookTable directly inside #instructorSection. There is no required .gradebookCard wrapper, so the table itself is styled here.*/
+.gradebookSection {
+  width: 100%;
+  margin: 30px auto 0;
+  text-align: center;
+}
+
+.gradebookSection h3 {
+  margin-bottom: 15px;
+}
+
+.gradebookScroll {
+  width: 100%;
+  max-height: 450px;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+#gradebookTable {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+#gradebookTable th,
+#gradebookTable td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  vertical-align: middle;
+  text-align: center;
+}
+
+#gradebookTable th {
+  background: #efefef;
+  font-weight: bold;
+}
+
+/* Student name column */
+#gradebookTable th:nth-child(1),
+#gradebookTable td:nth-child(1) {
+  width: 20%;
+  text-align: left;
+}
+
+/* Score */
+#gradebookTable th:nth-child(2),
+#gradebookTable td:nth-child(2) {
+  width: 15%;
+}
+
+/* Percent */
+#gradebookTable th:nth-child(3),
+#gradebookTable td:nth-child(3) {
+  width: 15%;
+}
+
+/* Status */
+#gradebookTable th:nth-child(4),
+#gradebookTable td:nth-child(4) {
+  width: 15%;
+}
+
+/* Submitted */
+#gradebookTable th:nth-child(5),
+#gradebookTable td:nth-child(5) {
+  width: 20%;
+}
+
+/* View */
+#gradebookTable th:nth-child(6),
+#gradebookTable td:nth-child(6) {
+  width: 15%;
+  text-align: center;
+}
+
+#gradebookTable td button {
+  display: block;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   24. INSTRUCTOR REPORT ACTIONS
+========================================================= */
+.instructorReportActions {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.instructorReportActions h2 {
+  margin-bottom: 10px;
+}
+
+.instructorReportActions button {
+  margin-right: 10px;
+}
+
+/* =========================================================
+   25. INSTRUCTOR PRINT HEADER
+========================================================= */
+.instructorPrintHeader {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #000;
+  text-align: center;
+}
+
+.instructorPrintHeader h1 {
+  margin-bottom: 5px;
+}
+
+.instructorPrintHeader p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* =========================================================
+   26. INSTRUCTOR PRINT REPORT
+========================================================= */
+
+
+/* =========================================================
+   27. PRINT / PDF
+========================================================= */
+@media print {
+  /* =========================================================
+     GENERAL PRINT SETTINGS
+  ========================================================= */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .wrapper {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* =========================================================
+     HIDE NORMAL APP INTERFACE
+     These are hidden during normal student printing.
+  ========================================================= */
+  .wrapper > h1, #studentInstructions, .studentHeader, #examSection, #examInfo, #statusCard, #TestBankContainer, .actions, #instructorButton {
+    display: none !important;
+  }
+
+  /* =========================================================
+     IMPORTANT: HIDE OTHER SECTIONS DURING NORMAL STUDENT PRINTING, BUT DO NOT AUTOMATICALLY HIDE #instructorSection.
+
+     The instructor print rules below control that section when body.printingInstructorReport is active.
+  ========================================================= */
+  .wrapper > section:not(#resultsSection):not(#instructorSection) {
+    display: none !important;
+  }
+
+  /* =========================================================
+     STUDENT RESULTS PRINTING
+  ========================================================= */
+  #resultsSection {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+  }
+
+  #resultsSection * {
+    visibility: visible !important;
+  }
+
+  #results {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* =========================================================
+     STUDENT RESULT CARDS
+  ========================================================= */
+  .reportQuestion {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 0 18px !important;
+    padding: 12px !important;
+    border: 1px solid #999 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .reportQuestion h3 {
+    margin-bottom: 10px !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .reportQuestion p {
+    margin: 5px 0 !important;
+  }
+
+  /* =========================================================
+     STUDENT STATUS COLORS
+  ========================================================= */
+  .statusIcon.correct, .legendIcon.correct {
+    color: #28a745 !important;
+  }
+
+  .statusIcon.partial, .legendIcon.partial {
+    color: #ffc107 !important;
+  }
+
+  .statusIcon.incorrect, .legendIcon.incorrect {
+    color: #dc3545 !important;
+  }
+
+  .statusIcon.review, .legendIcon.review {
+    color: #0d6efd !important;
+  }
+
+  /* =========================================================
+     REMOVE SCROLL LIMITS
+  ========================================================= */
+  #resultsSection, #results, .reportQuestion, .container, main, article {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* =========================================================
+     HIDE INTERACTIVE CONTROLS WHEN PRINTING
+  ========================================================= */
+  button, input, textarea, select {
+    display: none !important;
+  }
+
+  .instructorReportActions {
+    display: none !important;
+  }
+
+  /* =========================================================
+     INSTRUCTOR PRINT REPORT - DEFAULT STATE
+     Keep the simplified report hidden unless body.printingInstructorReport is active.
+  ========================================================= */
+  #instructorPrintReport {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* =========================================================
+     INSTRUCTOR PRINT MODE
+     
+     FIRST: HIDE EVERYTHING DIRECTLY INSIDE .wrapper
+  ========================================================= */
+  body.printingInstructorReport > .wrapper > * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* =========================================================
+     SHOW ONLY THE INSTRUCTOR SECTION
+  ========================================================= */
+  body.printingInstructorReport > .wrapper > #instructorSection {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* =========================================================
+     HIDE EVERYTHING INSIDE THE INSTRUCTOR SECTION
+  ========================================================= */
+  body.printingInstructorReport #instructorSection > * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* =========================================================
+     SHOW ONLY THE SIMPLIFIED PRINT REPORT
+  ========================================================= */
+  body.printingInstructorReport #instructorSection > #instructorPrintReport {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    opacity: 1 !important;
+  }
+
+  /* =========================================================
+     INSTRUCTOR PRINT REPORT CONTENT
+  ========================================================= */
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .instructorPrintHeader,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .instructorPrintStudentInfo,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .instructorPrintScore,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .printGradingComplete,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .printGradingIncomplete, 
+  body.printingInstructorReport #instructorSection > #instructorPrintReport .instructorPrintQuestion {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* =========================================================
+     MAKE REPORT TEXT VISIBLE
+  ========================================================= */
+  body.printingInstructorReport #instructorSection > #instructorPrintReport h1,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport h2,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport h3,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport p,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport div,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport span,
+  body.printingInstructorReport #instructorSection > #instructorPrintReport strong { 
+    visibility: visible !important;
+  }
+
+  /* =========================================================
+     INSTRUCTOR PRINT QUESTIONS
+  ========================================================= */
+  body.printingInstructorReport
+  .instructorPrintQuestion {
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin-bottom: 18px !important;
+    overflow: visible !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body.printingInstructorReport
+  .instructorPrintQuestion h3 {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  body.printingInstructorReport
+  .instructorPrintQuestion .statusIcon {
+    margin-left: 0 !important;
+    margin-right: 5px !important;
+  }
+
+  /* =========================================================
+     INSTRUCTOR PRINT STATUS COLORS
+  ========================================================= */
+  body.printingInstructorReport
+  .statusIcon.correct {
+    color: #28a745 !important;
+  }
+
+  body.printingInstructorReport
+  .statusIcon.partial {
+    color: #ffc107 !important;
+  }
+
+  body.printingInstructorReport
+  .statusIcon.incorrect {
+    color: #dc3545 !important;
+  }
+
+  body.printingInstructorReport
+  .statusIcon.review {
+    color: #0d6efd !important;
+  }
+
+  /* =========================================================
+     REMOVE SCROLL LIMITS FROM INSTRUCTOR PRINT
+  ========================================================= */
+  body.printingInstructorReport,
+  body.printingInstructorReport #instructorSection,
+  body.printingInstructorReport #instructorPrintReport,
+  body.printingInstructorReport .instructorPrintQuestion {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* =========================================================
+     PAGE BREAK CONTROL
+  ========================================================= */
+  body.printingInstructorReport
+  .instructorPrintQuestion {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body.printingInstructorReport
+  .instructorPrintHeader {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
+
+/* =========================================
+    INSTRUCTOR REPORT PRINT MODE
+========================================= */
+body.printingInstructorReport > .wrapper {
+  display: block !important;
+  visibility: visible !important;
+}
+
+body.printingInstructorReport > .wrapper > * {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body.printingInstructorReport > .wrapper > #instructorSection {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: #fff !important;
+}
+
+body.printingInstructorReport
+#instructorPrintReport {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: #fff !important;
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+body.printingInstructorReport
+.instructorPrintQuestion {
+  display: block !important;
+  visibility: visible !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body.printingInstructorReport
+.statusIcon.correct {
+  color: #28a745 !important;
+}
+
+body.printingInstructorReport
+.statusIcon.partial {
+  color: #ffc107 !important;
+}
+
+body.printingInstructorReport
+.statusIcon.incorrect {
+  color: #dc3545 !important;
+}
+
+body.printingInstructorReport
+.statusIcon.review {
+  color: #0d6efd !important;
+}
+
+/* =========================================================
+   28. RESPONSIVE
+========================================================= */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .wrapper {
+    width: 100%;
+  }
+
+  .studentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  #gradebookTable {
+    min-width: 700px;
+  }
+
+  .gradebookScroll {
+    overflow-x: auto;
+  }
+
+  .gradeCard input[type="number"] {
+    width: 100%;
+    margin: 5px 0;
+  }
+}
+
+/* =========================================
+   APPLICATION PAGE TABS
+========================================= */
+.pageTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #ccc;
+}
+
+.pageTab {
+  padding: 10px 18px;
+  border: 1px solid #bbb;
+  border-radius: 6px 6px 0 0;
+  background: #eee;
+  color: #222;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pageTab:hover {
+  background: #ddd;
+}
+
+.pageTab.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+.pageTab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.appPage {
+  display: block;
+  width: 100%;
+}
+
+.appPage[hidden] {
+  display: none !important;
+}
+
+/* Saved report import controls */
+.reportImportPanel {
+  margin: 20px 0;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.reportImportPanel input[type="file"] {
+  display: block;
+  margin: 15px 0;
+}
+
+.importedReport {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.importedReportQuestion {
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.importedReportQuestion p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+
+/* =========================================
+   MAIN APPLICATION HEADER
+========================================= */
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 15px 10px 0;
+  background-color: #ededed;
+  border-bottom: 2px solid #ccc;
+}
+
+/* Main tool title */
+.appHeader h1 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Subtitle beneath the main title */
+.appSubtitle {
+  margin: 6px 0 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+/* =========================================
+   STICKY PAGE TABS
+========================================= */
+.pageTabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 10px;
+  border-bottom: none;
+}
+
+/* Tab buttons */
+.pageTab {
+  flex: 0 1 auto;
+  min-width: 140px;
+  padding: 10px 18px;
+  border: 1px solid #bbb;
+  border-radius: 6px 6px 0 0;
+  background: #eee;
+  color: #222;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pageTab:hover {
+  background: #ddd;
+}
+
+.pageTab.active {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+.appPage {
+  width: 100%;
+  min-width: 0;
+}
+
+.appPage[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   MOBILE HEADER
+========================================= */
+@media (max-width: 600px) {
+  .appHeader {
+    padding: 10px 5px 0;
+  }
+  .pageTabs {
+    gap: 5px;
+  }
+  .pageTab {
+    flex: 1 1 30%;
+    min-width: 0;
+    padding: 9px 6px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   STANDALONE INSTRUCTOR REPORT PRINT
+========================================= */
+@media print {
+  /* Hide the normal application interface. */
+  body.printingInstructorReport > * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Show the temporary report directly under body. */
+  body.printingInstructorReport > #instructorPrintReport {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    opacity: 1 !important;
+  }
+
+  /* Make every report element visible. */
+  body.printingInstructorReport > #instructorPrintReport * {
+    visibility: visible !important;
+  }
+
+  /* Remove scroll limits from the report. */
+  body.printingInstructorReport > #instructorPrintReport,
+  body.printingInstructorReport > #instructorPrintReport #instructorPrintResults {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Keep individual questions together when possible. */
+  body.printingInstructorReport > #instructorPrintReport .instructorPrintQuestion {
+    display: block !important;
+    visibility: visible !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Prevent the report header from splitting. */
+  body.printingInstructorReport > #instructorPrintReport .instructorPrintHeader {
+    display: block !important;
+    visibility: visible !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Ensure report text is black and readable. */
+  body.printingInstructorReport > #instructorPrintReport h1,
+  body.printingInstructorReport > #instructorPrintReport h2,
+  body.printingInstructorReport > #instructorPrintReport h3,
+  body.printingInstructorReport > #instructorPrintReport p,
+  body.printingInstructorReport > #instructorPrintReport strong,
+  body.printingInstructorReport > #instructorPrintReport span {
+    color: #000 !important;
+  }
+}
+
+/* =========================================
+   PERSISTENT HEADER SETTINGS + THEMES
+========================================= */
+.appHeader {
+  position: sticky;
+  top: 0;
+  z-index: 2000;
+  width: 100%;
+  padding: 12px 12px 0;
+  background: #ededed;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+}
+.headerSettings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  width: 100%;
+  padding: 8px 4px 12px;
+}
+.expectedAnswerSetting[hidden] { display: none !important; }
+.expectedAnswerSetting, .themeSetting { display: flex; align-items: center; gap: 8px; }
+.settingToggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.settingToggle input { width: 17px; height: 17px; accent-color: #0879d1; }
+.settingLabel { font-size: 13px; font-weight: 700; margin-right: 3px; }
+.themeButton { padding: 6px 11px; border: 1px solid #aeb7c1; border-radius: 7px; background: #fff; color: #222; font-size: 13px; font-weight: 600; cursor: pointer; }
+.themeButton:hover { background: #e7edf4; }
+.themeButton.selected { border-color: #0879d1; background: #0879d1; color: #fff; }
+.expectedAnswerResult { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Dark theme surfaces and controls. */
+:root[data-theme="dark"] body { background: #151a21; color: #e7edf5; }
+:root[data-theme="dark"] .wrapper,
+:root[data-theme="dark"] .appPage { color: #e7edf5; }
+:root[data-theme="dark"] .appHeader { background: #202833; color: #f3f6fa; border-bottom-color: #465363; box-shadow: 0 3px 12px rgba(0,0,0,.45); }
+:root[data-theme="dark"] .appSubtitle { color: #c0cad6; }
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .question,
+:root[data-theme="dark"] .resultCard,
+:root[data-theme="dark"] .scrollCard,
+:root[data-theme="dark"] .gradeCard,
+:root[data-theme="dark"] .reportImportPanel,
+:root[data-theme="dark"] .importedReport,
+:root[data-theme="dark"] .importedReportQuestion,
+:root[data-theme="dark"] .resultsSummary,
+:root[data-theme="dark"] .instructorPanel,
+:root[data-theme="dark"] .dashboardCard { background-color: #222b36; color: #e7edf5; border-color: #465363; }
+:root[data-theme="dark"] .instructionHeader,
+:root[data-theme="dark"] .studentHeader,
+:root[data-theme="dark"] .instructorSA_LAHeader,
+:root[data-theme="dark"] .instructorMC_MSHeader { background-color: #51491f; color: #fff2b8; }
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select { background: #151c25; color: #edf2f8; border-color: #647386; }
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: #aab6c5; }
+:root[data-theme="dark"] .pageTab { background: #303b49; color: #e7edf5; border-color: #647386; }
+:root[data-theme="dark"] .pageTab:hover { background: #3b4858; }
+:root[data-theme="dark"] .pageTab.active { background: #0879d1; color: #fff; border-color: #0879d1; }
+:root[data-theme="dark"] table { color: #e7edf5; }
+:root[data-theme="dark"] th { background-color: #344253; color: #f4f7fb; border-color: #566579; }
+:root[data-theme="dark"] td { background-color: #222b36; color: #e7edf5; border-color: #465363; }
+:root[data-theme="dark"] tr:nth-child(even) td { background-color: #283341; }
+:root[data-theme="dark"] hr,
+:root[data-theme="dark"] .pageTabs { border-color: #465363; }
+:root[data-theme="dark"] a { color: #83c5ff; }
+:root[data-theme="dark"] .themeButton { background: #303b49; color: #e7edf5; border-color: #647386; }
+:root[data-theme="dark"] .themeButton:hover { background: #3b4858; }
+:root[data-theme="dark"] .themeButton.selected { background: #0879d1; color: #fff; border-color: #0879d1; }
+:root[data-theme="dark"] .settingToggle,
+:root[data-theme="dark"] .settingLabel { color: #e7edf5; }
+
+:root[data-theme="dark"] .resultsLegend,
+:root[data-theme="dark"] .reportQuestion,
+:root[data-theme="dark"] .studentAnswer,
+:root[data-theme="dark"] .regradeScrollCard,
+:root[data-theme="dark"] .gradingProgress:not(.complete):not(.pending),
+:root[data-theme="dark"] .result-section-heading,
+:root[data-theme="dark"] .gradebookSection,
+:root[data-theme="dark"] .gradebookScroll {
+  background-color: #283341; color: #e7edf5; border-color: #465363;
+}
+:root[data-theme="dark"] .question.locked { background-color: #2a3441; }
+:root[data-theme="dark"] .instructorCommentLabel textarea,
+:root[data-theme="dark"] .instructorComment,
+:root[data-theme="dark"] .writtenAnswer { background: #151c25; color: #edf2f8; border-color: #647386; }
+:root[data-theme="dark"] .scrollCard::-webkit-scrollbar-track,
+:root[data-theme="dark"] .regradeScrollCard::-webkit-scrollbar-track,
+:root[data-theme="dark"] .gradebookScroll::-webkit-scrollbar-track { background: #1a222c; }
+:root[data-theme="dark"] .scrollCard::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .regradeScrollCard::-webkit-scrollbar-thumb,
+:root[data-theme="dark"] .gradebookScroll::-webkit-scrollbar-thumb { background: #566579; }
+
+@media (max-width: 600px) {
+  .headerSettings { justify-content: center; }
+  .expectedAnswerSetting { width: 100%; justify-content: center; }
+  .themeSetting { justify-content: center; }
+  .appHeader h1 { font-size: 21px; }
+}
+@media print {
+  .appHeader { position: static !important; box-shadow: none !important; }
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] .card,
+  :root[data-theme="dark"] .question,
+  :root[data-theme="dark"] .resultCard { background: #fff !important; color: #000 !important; }
+}
+
+
+/* =========================================
+   CENTRALIZED INSTRUCTOR SETTINGS PANEL
+========================================= */
+.instructorSettingsPanel {
+  margin: 22px 0 28px;
+  padding: 20px;
+  border: 1px solid #cbd2da;
+  border-radius: 12px;
+  background: #f7f9fb;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+}
+.settingsPanelHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 18px;
+}
+.settingsPanelHeading h2 { margin: 0 0 5px; }
+.settingsPanelHeading p { margin: 0; color: #596575; }
+.settingsSavedLabel {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e4f4e9;
+  color: #176534;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.settingsGroup {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid #d6dce3;
+  border-radius: 9px;
+  background: #fff;
+}
+.settingsGroup h3 {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e1e5ea;
+}
+.instructorSettingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 11px 2px;
+  border-bottom: 1px solid #edf0f3;
+  cursor: pointer;
+}
+.instructorSettingRow:last-child { border-bottom: 0; }
+.instructorSettingRow span { display: flex; flex-direction: column; gap: 3px; }
+.instructorSettingRow strong { font-size: 14px; }
+.instructorSettingRow small { color: #66717e; font-size: 12px; line-height: 1.4; }
+.instructorSettingRow input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin: 0 3px 0 0;
+  accent-color: #0879d1;
+  cursor: pointer;
+}
+.settingsReleaseStatus {
+  margin: 16px 0 6px;
+  padding: 11px 13px;
+  border-left: 4px solid #0879d1;
+  border-radius: 4px;
+  background: #eaf4fc;
+  color: #19496d;
+  font-weight: 600;
+  font-size: 13px;
+}
+.settingsStorageNote {
+  margin: 8px 0 0;
+  color: #687381;
+  font-size: 11px;
+}
+.resultsPendingRelease {
+  margin: 10px 0;
+  padding: 22px;
+  border: 1px solid #d4dce5;
+  border-radius: 9px;
+  background: #f6f8fa;
+}
+.resultsPendingRelease h2 { margin-top: 0; }
+.resultsPendingRelease p { margin-bottom: 7px; }
+.resultsSummary[hidden] { display: none !important; }
+
+:root[data-theme="dark"] .instructorSettingsPanel,
+:root[data-theme="dark"] .settingsGroup,
+:root[data-theme="dark"] .resultsPendingRelease {
+  background: #222b36;
+  color: #e7edf5;
+  border-color: #465363;
+}
+:root[data-theme="dark"] .settingsPanelHeading p,
+:root[data-theme="dark"] .instructorSettingRow small,
+:root[data-theme="dark"] .settingsStorageNote { color: #bac6d4; }
+:root[data-theme="dark"] .settingsGroup h3,
+:root[data-theme="dark"] .instructorSettingRow { border-color: #465363; }
+:root[data-theme="dark"] .settingsReleaseStatus {
+  background: #20394e;
+  color: #d8edff;
+  border-left-color: #48a9f2;
+}
+:root[data-theme="dark"] .settingsSavedLabel {
+  background: #244a35;
+  color: #b9f0cc;
+}
+
+@media (max-width: 600px) {
+  .instructorSettingsPanel { padding: 13px; }
+  .settingsGroup { padding: 11px; }
+  .instructorSettingRow { gap: 10px; }
+  .instructorSettingRow strong { font-size: 13px; }
+  .instructorSettingRow small { font-size: 11px; }
+}

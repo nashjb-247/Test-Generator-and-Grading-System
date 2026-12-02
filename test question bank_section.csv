@@ -1,0 +1,6 @@
+﻿QuestionID,Type,Question,OptionA,OptionB,OptionC,OptionD,OptionE,OptionF,CorrectAnswer,Points,Section
+1,MC,What color is the sky?,Blue,Green,Red,Yellow,Purple,Orange,A,5,Sec1
+2,SA,What is Newton's Second Law?,?,?,?,?,?,?,,10,Sec1
+3,LA,Explain the process of photosynthesis.,?,?,?,?,?,?,,20,Sec2
+4,MC,2+2=?,1,2,3,4,,,D,5,Sec2
+5,MS,Which numbers are prime?,2,3,4,5,6,7,"A,B,D,F",10,Sec3
