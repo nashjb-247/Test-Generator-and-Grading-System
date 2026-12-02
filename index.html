@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Generation and Recording System</title>
+    <link rel="icon" href='data:image/svg+xml, 
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <text x="50%" y="75%" text-anchor="middle" font-size="80">📋</text>
+    </svg>'>
+
+    <link rel="stylesheet" href="styles.css"/>
+  </head>
+  <body>
+    <div class="wrapper">
+      <h1>Test Generation and Recording - Student View</h1>
+      <h3 class="center-heading noPrint">Welcome to the Test Generation and Recording system!</h3>
+      <br>
+      <p class="noPrint">Below are instructions for the student section. To expand/collapse the instructions, select the <b>"📝 Student Instructions"</b> dropdown header.</p>
+      <br>
+      <details id="studentInstructions" class="studentHeader" open>
+        <summary><strong>📝 Student Instructions</strong></summary>
+        <h2>Student Instructions</h2>
+        <p><i>See instructor instructions once a test is submitted and selecting the <b>"Instructor View"</b> button.</i></p>
+        <br>
+        <p2><b><u><i>To get started:</i></u></b></p2>
+        <ol>
+          <li>Provide your name in the <b>"Student Name"</b> field. Your name will only be shown to the instructor on the results report and saved in the instructor's gradebook tracker, and is not recorded or stored in this tool other than the current tool session; the moment the tool is refreshed or reopened, the name will not be shown.</li>
+          <li>Load a question bank in CSV or JSON format by selecting the <b>"Choose File"</b> button and selecting a file from your device.</li>
+          <ul>
+            <li>CSV files must have a header row and at least one data row. If not, an error will be displayed.</li>
+            <li>CSV files must have the following columns: "question", "options", and "answer".</li>
+            <li>JSON files must be an array of question objects with the following properties: "question", "options", and "answer".</li>
+          </ul>
+          <li>Select <b>"Load Questions"</b> to load the question bank. The <b>"Status"</b> section will update accordingly.</li>
+          <li>Once the questions are loaded (should only take a few seconds), the system will generate the exam information in the <b>"Exam Information"</b> section. Additionally, the questions will be displayed for answering in the <b>"Exam"</b> section.</li>
+          <li>Answer the questions in the exam. You can scroll to access all questions within the <b>"Exam"</b> section.</li>
+          <li>After completing the exam, click the <b>"Submit Test"</b> button to see your results.</li>
+          <ul>
+            <li>If you try to submit without answering all questions, an error will be displayed and any unanswered questions will be highlighted in orange. All questions must be answered to submit the test.</li>
+            <li>If you wish to restart the exam or clear your answers, you can do so by selecting <b>"Reset Test"</b>.</li>
+            <li>When you submit the test, a confirmation message will be displayed. Once submitted, your answers cannot be changed without retaking the entire exam.</li>
+          </ul>
+          <li>If you want to save or print your exam, click the <b>"Print/Save as PDF"</b> button after submitting your test.</li>
+          <li>Inform your instructor if you encounter any issues with the test, or when you have completed the exam.</li>
+        </ol>
+      </details>
+      
+      <!-- =========================
+         Student Information
+      ========================== -->
+      <section class="card">
+        <h2>Student Information</h2>
+        <div class="studentGrid">
+          <div>
+            <label for="studentName">Student Name</label>
+            <input
+              type="text"
+              id="studentName"
+              placeholder="Enter your name">
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+          Import Question Bank
+      ========================== -->
+      <section class="card">
+        <h2>Load Question Bank</h2>
+        <p>Supported formats:</p>
+        <ul>
+          <li>CSV</li>
+          <li>JSON</li>
+        </ul>
+        <div class="controls" id="TestBankContainer">
+          <label>
+            Import Test Bank:
+            <input type="file" id="questionFiles" accept=".csv, .json">
+          </label>
+          <br><br>
+          <button id="loadBtn" class="noPrint centerButton">Load Questions</button>
+        </div>
+      </section>
+      
+      <!-- =========================
+         Status
+      ========================== -->
+      <section class="card" id="statusCard">
+        <h2>Status</h2>
+        <p id="statusMessage">No question bank loaded.</p>
+      </section>
+
+      <!-- =========================
+         Exam Information
+      ========================== -->
+      <section
+        class="card" id="examInfo" hidden>
+        <h2>Exam Information</h2>
+        <table class="summaryTable">
+          <tr>
+            <th>Total Questions</th>
+            <td id="questionCount">0</td>
+          </tr>
+          <tr>
+            <th>Total Points</th>
+            <td id="pointCount">0</td>
+          </tr>
+        </table>
+      </section>
+
+      <!-- =========================
+          Exam
+      ========================== -->
+      <section id="examSection" hidden>
+        <h2>Exam</h2>
+        <div id="examContainer"></div>
+      </section>
+
+      <!-- =========================
+          Buttons
+      ========================== -->
+      <section class="card actions">
+        <button id="submitBtn" disabled class="noPrint">Submit Test</button>
+        <button id="resetBtn" disabled class="noPrint">Reset Test</button>
+        <button id="printBtn" disabled class="noPrint">Print Results</button>
+      </section>
+
+      <!-- =========================
+          Results
+      ========================== -->
+      <section id="resultsSection" hidden>
+        <!-- =========================
+            RESULTS SUMMARY
+        ========================== -->
+        <div id="resultsSummary" class="resultsSummary">
+          <h2>Exam Results</h2>
+          <div class="resultsLegend">
+            <strong>Status Legend:</strong>
+            <div><span class="correctIcon">✔</span> Correct</div>
+            <div><span class="incorrectIcon">✘</span> Incorrect</div>
+            <div><span class="partialIcon">−</span> Partial Credit</div>
+            <div><span class="reviewIcon">?</span> Instructor Review Required</div>
+          </div>
+          <hr>
+          <p><strong>Final Score:</strong><span id="resultsScore"></span></p>
+          <p><strong>Percentage:</strong><span id="resultsPercent"></span></p>
+          <div class="noPrint">
+            <button type="button" id="exportStudentReportBtn">Export Student Report (JSON)</button>
+          </div>
+        </div>
+
+        <!-- =========================
+            PRINT HEADER
+        ========================== -->
+        <div id="printReportHeader" class="printOnly">
+          <h1 id="printExamTitle">Exam Results</h1>
+          <div class="printLegend">
+            <strong>Status Legend:</strong>
+            <br>
+            <span><span class="statusIcon correct">✔</span>Full Credit</span>
+            <span><span class="statusIcon partial">−</span>Partial Credit</span>
+            <span><span class="statusIcon incorrect">✘</span>No Credit</span>
+            <span><span class="statusIcon review">?</span>Requires Instructor Review</span>
+          </div>
+
+          <div class="printStudentInfo">
+            <p><strong>Student: </strong><span id="printStudentName"></span></p>
+            <p><strong>Date: </strong><span id="printDate"></span></p>
+          </div>
+
+          <div id="printScoreSummary">
+            <h2>Final Score</h2>
+            <p><strong>Score: </strong><span id="printScore"></span></p>
+            <p><strong>Percentage: </strong><span id="printPercent"></span></p>
+          </div>
+        </div>
+
+        <!-- =========================
+            RESULT CARDS
+        ========================== -->
+        <div id="results" class="scrollCard"></div>
+      </section>
+      
+      <!-- =====================================
+          STUDENT: OPEN INSTRUCTOR VIEW
+      ===================================== -->
+      <div class="instructorButtonContainer noPrint">
+        <button type="button" id="instructorButton" hidden>Open Instructor View</button>
+      </div>
+
+      <!-- =========================
+          Instructor View
+      ========================== -->
+      <section id="instructorSection" hidden>
+        <!--=====================================
+            Instructor Instructions
+        ======================================-->
+        <h1>Test Generation and Recording - Instructor View</h1>
+        <p>Below are instructions for the instructor section. To expand/collapse the instructions, select the <b>"📋 Instructor Instructions"</b> dropdown header.</p>
+        <br>
+        <details id="instructorInstructions" class="instructionHeader">
+          <summary><strong>📋 Instructor Instructions</strong></summary>
+          <h2>Instructor Instructions</h2>
+          <ol>
+            <li>Reference the "<b>Instructor Panel</b>" section for the exam attempt summary; this upgrades if any grades are updated or corrected.</li>
+            <li>Review all Short Answer (SA) and Long Answer (LA) responses listed below.</li>
+            <li>Enter the number of points earned for each written-response question and click <b>Save Grade</b> to update the change in the grade reports. <i>Optionally, instructors may leave feedback comments that will remain with the question for any final instructor report exports.</i></li>
+            <li>After each grade is saved, the student's overall score and question status will update automatically.</li>
+            <li>Status Icons:
+                <ul>
+                  <li><span class="legendIcon correct">✔</span> Full Credit</li>
+                  <li><span class="legendIcon partial">−</span> Partial Credit</li>
+                  <li><span class="legendIcon incorrect">✘</span> No Credit</li>
+                  <li><span class="legendIcon review">?</span> Requires Instructor Review</li>
+                </ul>
+            </li>
+            <li>When all written questions have been graded, use <b>"Gradebook"</b> section for a quick copy/paste report summary for tracking purposes. This tracks all attempts made on the current tool session (any refresh or new tool clears this gradebook report).</li>
+            <li>When all instructor inputs or updates are completed, use the <b>"Export"</b> or <b>"Print"</b> options to save the completed grading report.</li>
+          </ol>
+          <br>
+          <h3>Grading Recommendations</h3>
+          <ul>
+            <li>Give full credit when the response is complete and accurate.</li>
+            <li>Give partial credit for partially correct answers.</li>
+            <li>Give zero credit for incorrect or blank responses.</li>
+            <li>The student score updates immediately after each saved grade.</li>
+          </ul>
+          <br>
+          <h3>Efficiency Tips</h3>
+            <ul>
+              <li>Use the Tab key to move between grading boxes.</li>
+              <li>Press Enter after entering a score to activate the Save Grade button (optional feature).</li>
+              <li>The grading queue automatically updates the overall exam score.</li>
+            </ul>
+        </details>
+
+        <!--=====================================
+            CENTRALIZED INSTRUCTOR SETTINGS
+        ======================================-->
+        <details id="instructorSettings" class="instructorSettingsPanel noPrint" open>
+          <summary class="settingsDropdownHeading">
+            <strong>⚙️ Instructor Settings</strong>
+            <span class="settingsSavedLabel">Saved Automatically</span>
+            <p>Control which grades, answers, and feedback are released to students.</p>
+          </summary>
+          
+          <div class="settingsGroup">
+            <h3>Grade and Result Visibility</h3>
+            <label class="instructorSettingRow" for="setting_releaseGrades">
+              <span><strong>Release grades to students</strong><small>Allow students to view their overall score and released results.</small></span>
+              <input type="checkbox" id="setting_releaseGrades">
+            </label>
+            <label class="instructorSettingRow" for="setting_showQuestionScores">
+              <span><strong>Show points earned per question</strong><small>Display each question's score in the student results.</small></span>
+              <input type="checkbox" id="setting_showQuestionScores">
+            </label>
+            <label class="instructorSettingRow" for="setting_showMCCorrectAnswers">
+              <span><strong>Show correct answers for MC questions</strong><small>Reveal the correct multiple-choice answer.</small></span>
+              <input type="checkbox" id="setting_showMCCorrectAnswers">
+            </label>
+            <label class="instructorSettingRow" for="setting_showMSCorrectAnswers">
+              <span><strong>Show correct answers for MS questions</strong><small>Reveal the correct multi-select answer combination.</small></span>
+              <input type="checkbox" id="setting_showMSCorrectAnswers">
+            </label>
+            <label class="instructorSettingRow" for="setting_showExpectedAnswers">
+              <span><strong>Show expected answers for SA/LA questions</strong><small>Display the model answer from the question bank.</small></span>
+              <input type="checkbox" id="setting_showExpectedAnswers">
+            </label>
+            <label class="instructorSettingRow" for="setting_releaseComments">
+              <span><strong>Release instructor comments</strong><small>Allow students to see comments entered during grading.</small></span>
+              <input type="checkbox" id="setting_releaseComments">
+            </label>
+          </div>
+
+          <div class="settingsGroup">
+            <h3>Grading and Grade Release</h3>
+            <label class="instructorSettingRow" for="setting_requireReviewBeforeFinalGrade">
+              <span><strong>Require instructor review before final grade</strong><small>Withhold results until all SA/LA responses have been graded.</small></span>
+              <input type="checkbox" id="setting_requireReviewBeforeFinalGrade">
+            </label>
+            <label class="instructorSettingRow" for="setting_autoReleaseAfterReview">
+              <span><strong>Automatically release grades after review</strong><small>Release grades when all written responses have been graded.</small></span>
+              <input type="checkbox" id="setting_autoReleaseAfterReview">
+            </label>
+          </div>
+          <p id="settingsReleaseStatus" class="settingsReleaseStatus" role="status" aria-live="polite"></p>
+          <p class="settingsStorageNote">These preferences are saved in this browser. They are not password-protected or synchronized between devices.</p>
+        </details>
+
+        <h2>Instructor Panel</h2>
+        <div id="instructorDashboard" class="scrollCard"></div>
+        <div id="instructorSummary"></div>
+        <div id="instructorGradingStatus"></div>
+        <hr>
+
+        <!-- =====================================
+            SA / LA WRITTEN RESPONSE REGRADING
+        ===================================== -->
+        <section id="writtenGradingSection" class="instructorSubsection">
+          <div class="instructorPanel">
+            <h2 class="instructorSectionTitle">Written Response Regrading — SA / LA</h2>
+            <div id="writtenGradingProgress" class="gradingProgress"></div>
+            <details class="instructorSA_LAHeader">
+              <summary>Instructions for SA/LA Grading</summary>
+              <div class="instructionsContent">
+                <p>Review each student's short-answer and long-answer responses. Enter the number of points earned for each response.</p>
+                <p>The status icon will automatically update based on the percentage of points awarded:</p>
+                <ul>
+                  <li><span class="statusIcon correct">✔</span><strong>Correct:</strong>100% of available points</li>
+                  <li><span class="statusIcon partial">−</span><strong>Partial:</strong>More than 0%, but less than 100%</li>
+                  <li><span class="statusIcon incorrect">✘</span><strong>Incorrect:</strong>0% of available points</li>
+                </ul>
+                <p>Click <strong>"Save Grade"</strong> after entering a score. The student's overall grade will be recalculated automatically.</p>
+                <p><strong>NOTE:</strong>Once you save, you will not be able to "re-grade" the question again in the same tool session.</p>
+              </div>
+            </details>
+            <!-- SA / LA GRADING QUEUE -->
+            <div id="gradingQueue" class="scrollCard large"></div>
+          </div>
+        </section>
+
+        <!-- =====================================
+            MC / MS GRADE OVERRIDES
+        ===================================== -->
+        <section id="mcMsOverrideSection" class="instructorSubsection">
+          <div class="instructorPanel">
+            <h2 class="instructorSectionTitle">MC / MS Grade Overrides</h2>
+            <details class="instructorMC_MSHeader">
+              <summary>Instructions for MC/MS Grade Overrides</summary>
+              <div class="instructionsContent">
+                <p>Use this section when an automatically graded multiple-choice or multiple-select question requires a different score. The original automatic score is preserved for reference.</p>
+                <p>Instructors may also enter comments explaining the reason for an override.</p>
+                <p>The student's overall grade will be recalculated automatically after an override is saved.</p>
+              </div>
+            </details>
+
+            <!-- MC / MS OVERRIDE QUEUE -->
+            <div id="mcMsOverrideQueue" class="scrollCard large"></div>
+          </div>
+        </section>
+        
+        <!-- =====================================
+            GRADEBOOK
+        ====================================== -->
+        <div class="instructorReportActions noPrint">
+          <h2>Instructor Report</h2>
+          <button type="button" id="instructorPrintBtn">Print Instructor Report</button>
+          <button type="button" id="instructorExportBtn">Export Instructor Report</button>
+        </div>
+
+        <h2>Gradebook</h2>
+        <div class="scrollCard medium gradebookCard">
+          <table id="gradebookTable">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Score</th>
+                <th>Percent</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody id="gradebook"></tbody>
+          </table>
+        </div>
+
+        <!-- =====================================
+            PRINTABLE INSTRUCTOR REPORT
+        ===================================== -->
+        <div id="instructorPrintReport" class="printOnly">
+          <div class="instructorPrintHeader">
+            <h1>Instructor Grading Report</h1>
+            <p>Test Generation and Recording System</p>
+          </div>
+
+          <div class="instructorPrintStudentInfo">
+            <p><strong>Student:</strong><span id="instructorPrintStudentName"></span></p>
+            <p><strong>Date:</strong><span id="instructorPrintDate"></span></p>
+          </div>
+
+          <div class="instructorPrintScore">
+            <h2>Final Score</h2>
+            <p><strong>Score:</strong><span id="instructorPrintScore"></span></p>
+            <p><strong>Percentage:</strong><span id="instructorPrintPercent"></span></p>
+          </div>
+
+          <div id="instructorPrintGradingStatus"></div>
+          <div id="instructorPrintResults"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================
+        JAVASCRIPTS
+    ========================== -->
+    <script src="js/2_state.js"></script>
+    <script src="js/3_ui.js"></script>
+    <script src="js/4_utils.js"></script>
+    <script src="js/5_loader.js"></script>
+    <script src="js/8_randomizer.js"></script>
+    <script src="js/6_parserCSV.js"></script>
+    <script src="js/7_parserJSON.js"></script>
+    <script src="js/9_renderer.js"></script>
+    <script src="js/10_grader.js"></script>
+    <script src="js/11_results.js"></script>
+    <script src="js/12_instructor.js"></script>
+    <script src="js/13_examActions.js"></script>
+    <script src="js/14_export.js"></script>
+    <script src="js/1_app.js"></script>
+  </body>
+</html>
